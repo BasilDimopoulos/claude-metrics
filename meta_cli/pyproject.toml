@@ -1,0 +1,13 @@
+[project]
+name = "sabic-ads-cli"
+version = "0.1.0"
+description = "Local workspace for the Meta Ads CLI."
+requires-python = ">=3.12"
+dependencies = [
+    "meta-ads>=1.0.1",
+    "python-dotenv>=1.2.2",
+    "requests>=2.33.1",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <key>Label</key>
+    <string>com.sabic.daily-report</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/basildimopoulos/dev/claude_metrics/meta_cli/scripts/run_daily_report.sh</string>
+    </array>
+
+    <!-- Run daily at 08:00 local time. Change Hour/Minute to adjust. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>8</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/basildimopoulos/dev/claude_metrics/meta_cli/logs/launchd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/basildimopoulos/dev/claude_metrics/meta_cli/logs/launchd-error.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- /Users/basildimopoulos/.local/bin is where claude lives -->
+        <key>PATH</key>
+        <string>/Users/basildimopoulos/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>/Users/basildimopoulos</string>
+    </dict>
+
+    <!-- If the machine was asleep at the scheduled time, run immediately on wake -->
+    <key>RunAtLoad</key>
+    <false/>
+
+</dict>
+</plist>

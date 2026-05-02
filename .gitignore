@@ -1,0 +1,31 @@
+# ── Credentials ──────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Python ───────────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# ── Generated report data (raw API output — large, reproducible) ─────────────
+meta_cli/reports/
+meta_cli/logs/
+
+# ── macOS ────────────────────────────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+
+# ── Obsidian (workspace state is local; plugin data can be large) ─────────────
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log

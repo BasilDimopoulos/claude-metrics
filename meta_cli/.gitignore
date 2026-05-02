@@ -1,0 +1,14 @@
+# Credentials
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated outputs (raw API data — reproducible, not committed)
+reports/
+logs/
+
+# macOS
+.DS_Store

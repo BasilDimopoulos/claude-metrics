@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(chmod +x *)",
+      "Bash(launchctl list *)",
+      "Bash(plutil -lint /Users/basildimopoulos/dev/claude_metrics/meta_cli/launchd/com.sabic.daily-report.plist)",
+      "Bash(cp /Users/basildimopoulos/dev/claude_metrics/meta_cli/launchd/com.sabic.daily-report.plist '~/Library/LaunchAgents/com.sabic.daily-report.plist')",
+      "Bash(launchctl load *)",
+      "Bash(launchctl start *)",
+      "Bash(launchctl unload *)",
+      "Bash(bash /Users/basildimopoulos/dev/claude_metrics/meta_cli/scripts/backfill_history.sh)",
+      "Bash(echo \"Backfill running in background \\(PID $!\\)\")"
+    ]
+  }
+}
