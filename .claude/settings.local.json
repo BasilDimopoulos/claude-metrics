@@ -10,7 +10,12 @@
       "Bash(launchctl start *)",
       "Bash(launchctl unload *)",
       "Bash(bash /Users/basildimopoulos/dev/claude_metrics/meta_cli/scripts/backfill_history.sh)",
-      "Bash(echo \"Backfill running in background \\(PID $!\\)\")"
+      "Bash(echo \"Backfill running in background \\(PID $!\\)\")",
+      "Bash(scripts/run_today_report.sh)",
+      "Bash(bash *)",
+      "Bash(.venv/bin/python scripts/active_ads_report.py --since 2026-05-02 --until 2026-05-02 --output-dir reports/historical/backfill/2026-05-02)",
+      "Bash(.venv/bin/python scripts/active_ads_report.py --since 2026-05-03 --until 2026-05-03 --output-dir reports/historical/backfill/2026-05-03)",
+      "Bash(claude --print --allowedTools Read,Write,Edit,Bash -p ' *)"
     ]
   }
 }

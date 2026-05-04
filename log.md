@@ -4,6 +4,16 @@ _Append-only operation log. Newest entries at the top._
 
 ---
 
+## [2026-05-04] daily-report | SABIC — Meta — 2026-05-02 & 2026-05-03 (backfill)
+
+Backfilled two missing daily reports from raw JSON files in `meta_cli/reports/historical/backfill/`. Wrote 4 snapshot files (2 campaigns × 2 dates). Wrote 2 daily reports.
+
+**2026-05-02:** Prospecting: 17,190 impr, $366.47 spend, 278 clicks, 3 purchases, $671 conv value, ROAS 1.83 — no red flags (ROAS +37.1% vs avg). Retention: 241 impr, $6.17 spend, 0 purchases, ROAS 0.00 — 2 red flags (ROAS and Conv Value both -100% vs 7-day avg; zero-purchase day vs avg inflated by attribution spikes 04-27/04-28). Account blended ROAS: 1.80.
+
+**2026-05-03:** Prospecting: 14,624 impr, $326.72 spend, 275 clicks, 2 purchases, $360 conv value, ROAS 1.10 — 2 red flags (ROAS -27.0% and CPP +30.5% vs 7-day avg). Retention: 446 impr, $10.47 spend, 4 purchases, $176 conv value, ROAS 16.81 — 1 red flag (CPP +94.3% vs avg; avg is very low at $1.35 due to attribution-spike days). Account blended ROAS: 1.59.
+
+---
+
 ## [2026-05-02] daily-report | SABIC — Meta — 2026-05-01 (re-run with ad set breakdown)
 
 Re-ran 2026-05-01 daily report (task-triggered). Snapshots verified against active_ads_report.json — data matches corrected values (prospecting: 19,690 impr / $383.95; retention: 399 impr / $9.69); no new correction needed. Report updated to add Ad Set Breakdown tables for both campaigns (previously missing). 6-day historical data (2026-04-25–2026-04-30) used for comparisons.

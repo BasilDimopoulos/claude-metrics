@@ -13,6 +13,13 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"; }
 
 log "=== Daily report start — $REPORT_DATE ==="
 
+# Skip if today's report already exists (handles multiple launchd fire times).
+REPORT_FILE="$WIKI_DIR/wiki/clients/sabic/reports/daily/$REPORT_DATE.md"
+if [ -f "$REPORT_FILE" ]; then
+  log "Report for $REPORT_DATE already exists — skipping."
+  exit 0
+fi
+
 # 1. Auth check
 log "Checking Meta auth..."
 cd "$CLI_DIR"
@@ -22,20 +29,31 @@ cd "$CLI_DIR"
 # Uses the prospecting campaign folder as the reference (primary campaign by spend).
 SNAPSHOT_DIR="$WIKI_DIR/wiki/clients/sabic/ads-analytics/campaigns/as-eq-2026-prospecting"
 SNAPSHOT_COUNT=$(find "$SNAPSHOT_DIR" -name "????-??-??.md" 2>/dev/null | wc -l | tr -d ' ')
-if [ "$SNAPSHOT_COUNT" -lt 7 ]; then
-  log "Only $SNAPSHOT_COUNT historical snapshot(s) found — need 7 for full comparisons. Running backfill..."
+YESTERDAY_SNAPSHOT="$SNAPSHOT_DIR/$REPORT_DATE.md"
+if [ "$SNAPSHOT_COUNT" -lt 7 ] || [ ! -f "$YESTERDAY_SNAPSHOT" ]; then
+  log "Snapshot gap detected ($SNAPSHOT_COUNT snapshots, yesterday $REPORT_DATE missing=$([ ! -f "$YESTERDAY_SNAPSHOT" ] && echo yes || echo no)). Running backfill..."
   bash "$(dirname "$0")/backfill_history.sh"
   log "Backfill complete. Proceeding with daily report."
 else
-  log "History OK ($SNAPSHOT_COUNT snapshots). Skipping backfill."
+  log "History OK ($SNAPSHOT_COUNT snapshots, $REPORT_DATE present). Skipping backfill."
 fi
 
-# 4. Fetch yesterday's full-day data
+# 4. Fetch yesterday's full-day data (retry up to 3 times on failure)
 log "Fetching Meta Ads data for $REPORT_DATE (date-preset: yesterday)..."
-.venv/bin/python scripts/active_ads_report.py \
-  --date-preset yesterday \
-  --output-dir "reports/daily/yesterday" \
-  >> "$LOG_FILE" 2>&1
+FETCH_ATTEMPTS=0
+FETCH_MAX=3
+until .venv/bin/python scripts/active_ads_report.py \
+        --date-preset yesterday \
+        --output-dir "reports/daily/yesterday" \
+        >> "$LOG_FILE" 2>&1; do
+  FETCH_ATTEMPTS=$((FETCH_ATTEMPTS + 1))
+  if [ "$FETCH_ATTEMPTS" -ge "$FETCH_MAX" ]; then
+    log "ERROR: Meta data fetch failed after $FETCH_MAX attempts. Aborting."
+    exit 1
+  fi
+  log "Fetch attempt $FETCH_ATTEMPTS failed. Retrying in 30s..."
+  sleep 30
+done
 
 DATA_FILE="$CLI_DIR/reports/daily/yesterday/active_ads_report.json"
 log "Data written to $DATA_FILE"
@@ -82,12 +100,20 @@ Follow all steps in wiki/processes/daily-report.md:
   - Evaluate red flag rules
   - Compose the report using the output template
 
-The report MUST include for each campaign:
-  1. Campaign Summary table (aggregated metrics + comparisons)
-  2. Ad Set Breakdown table — one row per ad set (from the 'adsets' array in the JSON,
-     filtered by campaign_id). Include ALL ad sets (ACTIVE and PAUSED). Sort by spend desc.
-     Columns: Ad Set | Status | Budget/day | Spend | Impressions | Link Clicks | CTR | CPM | CPC | Purchases | Conv Value | ROAS
-  3. Red Flags subsection (only if rules triggered)
+The report MUST follow this exact top-level structure:
+  1. Header (client name + date)
+  2. 🚨 Red Flags section — ALL triggered flags from ALL campaigns collected here,
+     each labelled with the campaign name. Omit the section entirely if none triggered.
+  3. Account Summary — a 2-column table with 3 rows only:
+       Total Spend | $X,XXX.XX
+       Total Purchases | XX
+       Blended ROAS | X.XX   (= total conversion value / total spend across all campaigns)
+  4. One section per campaign, each containing:
+     a. Campaign Summary table (aggregated metrics + comparisons)
+     b. Ad Set Breakdown table — one row per ad set from the 'adsets' array filtered by
+        campaign_id. Include ALL ad sets (ACTIVE and PAUSED). Sort by spend desc.
+        Columns: Ad Set | Status | Budget/day | Spend | Impressions | Link Clicks | CTR | CPM | CPC | Purchases | Conv Value | ROAS
+     (No per-campaign red flags subsection — all red flags are at the top)
 
 ### Step D — Save report
 Write the completed report to:

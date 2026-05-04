@@ -205,6 +205,26 @@ One section per campaign. Within each campaign: campaign summary table → ad se
 ```markdown
 # Daily Report — [Client Name] — [YYYY-MM-DD]
 
+_Platform: Meta · Generated: YYYY-MM-DD_
+
+## 🚨 Red Flags
+<!-- Aggregate ALL red flags from ALL campaigns here, labelled by campaign.
+     Omit this section entirely if no rules triggered across any campaign. -->
+
+- ⚠️ **[Campaign Name] — [Metric]** [increased/decreased] [X.X%] [overnight/vs weekly avg] — ([yesterday/avg]: [value] → today: [value]) · Threshold: [direction] > [threshold]%
+
+---
+
+## Account Summary
+
+| | Value |
+|--|-------|
+| Total Spend | $X,XXX.XX |
+| Total Purchases | XX |
+| Blended ROAS | X.XX |
+
+_Blended ROAS = total conversion value across all campaigns ÷ total spend._
+
 ---
 
 ## [Campaign Name]
@@ -240,11 +260,6 @@ Rules for this table:
 - CPC = Cost Per Link Click.
 - If Purchases = 0, show Conv Value as $0.00 and ROAS as 0.00.
 
-### 🚨 Red Flags
-<!-- Only include this subsection if one or more rules triggered for this campaign -->
-
-- ⚠️ **[Metric]** [increased/decreased] [X.X%] [overnight/vs weekly avg] — ([yesterday/avg]: [value] → today: [value]) · Threshold: [direction] > [threshold]%
-
 ---
 
 ## [Next Campaign Name]
@@ -253,9 +268,6 @@ Rules for this table:
 ...
 
 ### Ad Set Breakdown
-...
-
-### 🚨 Red Flags
 ...
 ```
 
